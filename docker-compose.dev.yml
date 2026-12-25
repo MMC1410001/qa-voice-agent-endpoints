@@ -1,0 +1,15 @@
+services:
+  fastapi-app-dev: # 1. Changed the service name (optional but good practice)
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: acmeqa-api-dev # 2. CRITICAL: Changed the container name
+    ports:
+      - "8014:8013"         # 3. CRITICAL: Mapped to a different host port (8017)
+    volumes:
+      - .:/app              # Mount project files for live code changes
+      - ./accounts_key.json:/app/accounts_key.json
+    env_file:
+      - .env     # 4. CRITICAL: Use the new .env.dev file
+    restart: unless-stopped
+    command: uvicorn main:app --host 0.0.0.0 --port 8013 --reload # 5. ADDED --reload for auto-reloading
